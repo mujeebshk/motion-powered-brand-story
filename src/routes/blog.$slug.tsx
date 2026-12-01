@@ -16,7 +16,7 @@ export const Route = createFileRoute("/blog/$slug")({
     const p = loaderData?.post;
     const title = p ? `${p.title} — Tech Marketics Blog` : "Article not found — Tech Marketics";
     const description = p?.excerpt ?? "This article could not be found.";
-    return { meta: [ { title }, { name: "description", content: description }, { property: "og:title", content: title }, { property: "og:description", content: description }, { property: "og:type", content: "article" }, ...(p ? [{ property: "og:image", content: p.ogImage }, { name: "twitter:image", content: p.ogImage }] : []), { name: "twitter:card", content: "summary_large_image" }, ...(p ? [] : [{ name: "robots", content: "noindex" }]) ] };
+    return { meta: [ { title }, { name: "description", content: description }, { property: "og:title", content: title }, { property: "og:description", content: description }, { property: "og:type", content: "article" }, { name: "twitter:card", content: "summary_large_image" }, ...(p ? [] : [{ name: "robots", content: "noindex" }]) ] };
   },
   notFoundComponent: () => (
     <div className="px-6 pb-24 pt-40 text-center">

@@ -1,4 +1,23 @@
-const photo = (id: string, w = 1600) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
+const localPhotos: Record<string, string> = {
+  "1611926653458-09294b3142bf": "/images/blog/social-media-marketing-cover.webp",
+  "1563986768609-322da13575f3": "/images/blog/what-is-social-media-marketing.webp",
+  "1522202176988-66273c2fd55f": "/images/blog/social-brand-conversations.webp",
+  "1512941937669-90a1b58e7e9c": "/images/blog/social-media-platforms.webp",
+  "1432888498266-38ffec3eaf0a": "/images/blog/social-content-strategy.webp",
+  "1600880292203-757bb62b4baf": "/images/blog/social-community.webp",
+  "1460925895917-afdab827c52f": "/images/blog/paid-social-analytics.webp",
+  "1551288049-bebda4e38f71": "/images/blog/measure-social-results.webp",
+  "1533750349088-cd871a92f312": "/images/blog/social-strategy-mistakes.webp",
+  "1616469829581-73993eb86b02": "/images/blog/gallery-linkedin.webp",
+  "1556761175-b413da4baf72": "/images/blog/gallery-marketing-team.webp",
+  "1598128558393-70ff21433be0": "/images/blog/gallery-instagram.webp",
+};
+
+const photo = (id: string, _width = 1600) => {
+  const src = localPhotos[id];
+  if (!src) throw new Error(`Missing local blog photo: ${id}`);
+  return src;
+};
 
 export type Block =
   | { type: "h2"; id: string; text: string }
@@ -20,7 +39,6 @@ export type Post = {
   readTime: string;
   author: string;
   cover: string;
-  ogImage: string;
   coverAlt: string;
   tags: string[];
   body: Block[];
@@ -37,7 +55,6 @@ export const posts: Post[] = [
     readTime: "8 min read",
     author: "Tech Marketics Team",
     cover: photo("1611926653458-09294b3142bf", 2000),
-    ogImage: "https://images.unsplash.com/photo-1611926653458-09294b3142bf?auto=format&fit=crop&w=1200&h=630&q=80",
     coverAlt: "Smartphone screen showing a folder of social media apps",
     tags: ["SMM", "Instagram", "Content Strategy", "Paid Social", "Growth"],
     body: [

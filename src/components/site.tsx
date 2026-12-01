@@ -2,7 +2,6 @@ import { Link } from "@tanstack/react-router";
 import { motion, AnimatePresence } from "framer-motion";
 import { useEffect, useState } from "react";
 import { Menu, X, ArrowUpRight, Sun, Moon } from "lucide-react";
-import logo from "@/assets/tech-marketics-logo.png.asset.json";
 import { Magnetic } from "./motion";
 
 const nav = [
@@ -48,7 +47,7 @@ export function Navbar() {
   return (
     <motion.header initial={{ y: -80, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.7, delay: 0.1 }} className="fixed inset-x-0 top-4 z-50 px-4">
       <div className="mx-auto flex max-w-6xl items-center justify-between rounded-full glass bg-background/70 px-5 py-2.5 transition-all">
-        <Link to="/" className="shrink-0"><img src={logo.url} alt="Tech Marketics" className="h-10 w-auto scale-[1.6] origin-left [.light_&]:rounded-lg [.light_&]:bg-foreground [.light_&]:px-1" /></Link>
+        <Link to="/" className="shrink-0"><img src="/images/tech-marketics-logo.png" alt="Tech Marketics" className="h-10 w-auto scale-[1.6] origin-left [.light_&]:rounded-lg [.light_&]:bg-foreground [.light_&]:px-1" /></Link>
         <nav className="hidden items-center gap-1 md:flex">
           {nav.map((n) => (
             <Link
@@ -79,7 +78,7 @@ export function Footer() {
     <footer className="relative mt-24 border-t border-border px-6 pb-10 pt-20">
       <div className="mx-auto grid max-w-6xl gap-12 md:grid-cols-4">
         <div className="md:col-span-2">
-          <img src={logo.url} alt="Tech Marketics" className="h-16 w-auto scale-150 origin-left" />
+          <img src="/images/tech-marketics-logo.png" alt="Tech Marketics" className="h-16 w-auto scale-150 origin-left" />
           <p className="mt-6 max-w-sm text-muted-foreground">Digital marketing & web development studio helping brands grow faster with data, design and performance.</p>
         </div>
         <div><h4 className="mb-4 font-semibold">Pages</h4>{nav.map((n) => <Link key={n.to} to={n.to} className="block py-1 text-muted-foreground hover:text-primary">{n.label}</Link>)}</div>
