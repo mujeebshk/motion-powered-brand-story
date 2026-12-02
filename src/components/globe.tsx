@@ -33,6 +33,8 @@ export function Globe({ places, className = "" }: { places: GlobePlace[]; classN
     let body = "";
     let edge = "";
     let halo = "";
+    let spot = "";
+    let rim = "";
     const readTheme = () => {
       const css = getComputedStyle(document.documentElement);
       lime = css.getPropertyValue("--globe-connection").trim();
@@ -41,6 +43,8 @@ export function Globe({ places, className = "" }: { places: GlobePlace[]; classN
       body = css.getPropertyValue("--globe-body").trim();
       edge = css.getPropertyValue("--globe-edge").trim();
       halo = css.getPropertyValue("--globe-halo").trim();
+      spot = css.getPropertyValue("--globe-spot").trim();
+      rim = css.getPropertyValue("--globe-rim").trim();
     };
     readTheme();
     const obs = new MutationObserver(readTheme);
@@ -112,24 +116,38 @@ export function Globe({ places, className = "" }: { places: GlobePlace[]; classN
       const cr = Math.cos(rot), sr = Math.sin(rot), ct = Math.cos(tilt), st = Math.sin(tilt);
       const tf = (v: V3): V3 => { const x = v[0] * cr + v[2] * sr, z0 = -v[0] * sr + v[2] * cr; const y = v[1] * ct - z0 * st, z = v[1] * st + z0 * ct; return [x, y, z]; };
 
-      // Reference palette: diffuse olive light inside a near-black sphere.
-      const ambient = ctx.createRadialGradient(cx - R * 0.2, cy - R * 0.15, R * 0.5, cx, cy, R * 1.3);
+      // Reference palette: near-black sphere, soft olive glow in the middle, thin olive-lime rim.
+      const ambient = ctx.createRadialGradient(cx - R * 0.6, cy - R * 0.6, R * 0.2, cx, cy, R * 1.45);
       ambient.addColorStop(0, halo); ambient.addColorStop(1, "transparent");
       ctx.fillStyle = ambient; ctx.fillRect(0, 0, w, h);
-      const g = ctx.createRadialGradient(cx - R * 0.22, cy - R * 0.2, R * 0.15, cx, cy, R);
-      g.addColorStop(0, highlight); g.addColorStop(0.42, highlight); g.addColorStop(0.72, body); g.addColorStop(1, edge);
+      const g = ctx.createRadialGradient(cx, cy, R * 0.2, cx, cy, R);
+      g.addColorStop(0, body); g.addColorStop(1, edge);
       ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fillStyle = g; ctx.fill();
-      ctx.save(); ctx.shadowColor = lime; ctx.shadowBlur = 40; ctx.strokeStyle = lime; ctx.globalAlpha = 0.35; ctx.lineWidth = 1.2; ctx.stroke(); ctx.restore();
 
-      // land dots
+      // land dots (the olive glow sits over them, so they show mostly near the edge, as in the reference)
       ctx.fillStyle = fg;
       for (const d of dots) {
         const p = tf(d);
         if (p[2] <= 0) continue;
-        ctx.globalAlpha = 0.15 + p[2] * 0.55;
-        ctx.fillRect(cx + p[0] * R - 0.85, cy - p[1] * R - 0.85, 1.7, 1.7);
+        ctx.globalAlpha = 0.25 + (1 - p[2]) * 0.45;
+        ctx.fillRect(cx + p[0] * R - 0.8, cy - p[1] * R - 0.8, 1.6, 1.6);
       }
       ctx.globalAlpha = 1;
+
+      ctx.save();
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.clip();
+      const gx = cx - R * 0.04, gy = cy - R * 0.02;
+      const glow = ctx.createRadialGradient(gx, gy, 0, gx, gy, R * 0.72);
+      glow.addColorStop(0, highlight); glow.addColorStop(0.55, highlight); glow.addColorStop(1, "transparent");
+      ctx.fillStyle = glow; ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
+      const sx0 = cx - R * 0.3, sy0 = cy - R * 0.38;
+      const sp = ctx.createRadialGradient(sx0, sy0, 0, sx0, sy0, R * 0.24);
+      sp.addColorStop(0, spot); sp.addColorStop(1, "transparent");
+      ctx.fillStyle = sp; ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
+      ctx.restore();
+
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2);
+      ctx.save(); ctx.shadowColor = rim; ctx.shadowBlur = 14; ctx.strokeStyle = rim; ctx.globalAlpha = 0.85; ctx.lineWidth = 1.3; ctx.stroke(); ctx.restore();
 
       // arcs
       const SEG = 60;
@@ -139,7 +157,7 @@ export function Globe({ places, className = "" }: { places: GlobePlace[]; classN
         const head = Math.min(1, cyc / 0.9), tail = Math.max(0, (cyc - 0.9) / 0.7);
         if (head <= tail) continue;
         const ang = Math.acos(Math.min(1, a.from[0] * a.to[0] + a.from[1] * a.to[1] + a.from[2] * a.to[2]));
-        const lift = 0.04 + ang * 0.07;
+        const lift = 0.08 + ang * 0.1;
         let prev: [number, number, boolean] | null = null;
         for (let i = Math.floor(tail * SEG); i <= Math.ceil(head * SEG); i++) {
           const u = Math.min(head, Math.max(tail, i / SEG));
@@ -149,7 +167,7 @@ export function Globe({ places, className = "" }: { places: GlobePlace[]; classN
           const sx = cx + p[0] * R, sy = cy - p[1] * R;
           if (prev && prev[2] && vis) {
             ctx.beginPath(); ctx.moveTo(prev[0], prev[1]); ctx.lineTo(sx, sy);
-            ctx.strokeStyle = lime; ctx.globalAlpha = 0.25 + 0.75 * ((u - tail) / Math.max(0.001, head - tail)); ctx.lineWidth = 1.8; ctx.stroke();
+            ctx.strokeStyle = lime; ctx.globalAlpha = 0.25 + 0.75 * ((u - tail) / Math.max(0.001, head - tail)); ctx.lineWidth = 2.2; ctx.shadowColor = lime; ctx.shadowBlur = 6; ctx.stroke();
           }
           prev = [sx, sy, vis];
         }

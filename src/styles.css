@@ -100,12 +100,14 @@
   --ring: oklch(0.92 0.23 125);
   --lime: oklch(0.92 0.23 125);
   --surface: oklch(1 0 0 / 4%);
-  --globe-highlight: oklch(0.455 0.112 117);
-  --globe-body: oklch(0.31 0.067 117);
-  --globe-edge: oklch(0.155 0.012 120);
+  --globe-highlight: oklch(0.436 0.104 123);
+  --globe-spot: oklch(0.344 0.079 122);
+  --globe-body: oklch(0.194 0.016 125);
+  --globe-edge: oklch(0.163 0.013 129);
+  --globe-rim: oklch(0.595 0.147 123);
   --globe-dots: oklch(0.83 0.015 115);
   --globe-connection: oklch(0.92 0.23 125);
-  --globe-halo: oklch(0.42 0.105 117 / 24%);
+  --globe-halo: oklch(0.239 0.041 121 / 70%);
   --chart-1: oklch(0.92 0.23 125); --chart-2: oklch(0.7 0.15 150); --chart-3: oklch(0.6 0.1 200); --chart-4: oklch(0.8 0.15 90); --chart-5: oklch(0.5 0.1 130);
   --sidebar: oklch(0.15 0 0); --sidebar-foreground: oklch(0.97 0 0); --sidebar-primary: oklch(0.92 0.23 125); --sidebar-primary-foreground: oklch(0.15 0 0); --sidebar-accent: oklch(0.22 0 0); --sidebar-accent-foreground: oklch(0.97 0 0); --sidebar-border: oklch(1 0 0 / 9%); --sidebar-ring: oklch(0.92 0.23 125);
   --glow: 0 0 60px -10px color-mix(in oklab, var(--lime) 70%, transparent);
