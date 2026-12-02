@@ -77,7 +77,7 @@ export function Globe({ places, className = "" }: { places: GlobePlace[]; classN
         for (let i = 0; i < n; i++) {
           const lng = -180 + (i * 360) / n;
           const px = Math.floor(((lng + 180) / 360) * W), py = Math.floor(((90 - lat) / 180) * H);
-          if (img[(py * W + px) * 4 + 3]! > 100) out.push(toV(lng, lat));
+          if ((img[(py * W + px) * 4 + 3] ?? 0) > 100) out.push(toV(lng, lat));
         }
       }
       if (alive) dots = out;
@@ -85,12 +85,10 @@ export function Globe({ places, className = "" }: { places: GlobePlace[]; classN
 
     const pv = places.map((p) => toV(p.lng, p.lat));
     const n = pv.length;
-    const arcs = pv.flatMap((from, i) => [5].map((k) => ({ from, to: pv[(i + k) % n]!, offset: (i * 0.41) % 1.6 })));
-    const rings = [
-      { rx: 1.24, ry: 0.42, rot: -0.36, speed: 0.35 },
-      { rx: 1.18, ry: 0.48, rot: 0.44, speed: -0.28 },
-      { rx: 1.12, ry: 0.96, rot: -0.18, speed: 0.22 },
-    ];
+    const arcs = pv.flatMap((from, i) => {
+      const to = pv[(i + 5) % n];
+      return to ? [{ from, to, offset: (i * 0.41) % 1.6 }] : [];
+    });
 
     const start = performance.now();
     const draw = (now: number) => {
@@ -105,25 +103,6 @@ export function Globe({ places, className = "" }: { places: GlobePlace[]; classN
       if (!drag) { if (Math.abs(vel) > 0.0005) { rot += vel; vel *= 0.95; } else if (!reduce) rot += 0.0016; }
       const cr = Math.cos(rot), sr = Math.sin(rot), ct = Math.cos(tilt), st = Math.sin(tilt);
       const tf = (v: V3): V3 => { const x = v[0] * cr + v[2] * sr, z0 = -v[0] * sr + v[2] * cr; const y = v[1] * ct - z0 * st, z = v[1] * st + z0 * ct; return [x, y, z]; };
-
-      // outer orbital rings (back half)
-      const drawRingHalf = (back: boolean) => {
-        for (const r of rings) {
-          ctx.save();
-          ctx.translate(cx, cy);
-          ctx.rotate(r.rot);
-          ctx.beginPath();
-          ctx.ellipse(0, 0, R * r.rx, R * r.ry, 0, back ? Math.PI : 0, back ? Math.PI * 2 : Math.PI);
-          ctx.strokeStyle = lime;
-          ctx.shadowColor = lime;
-          ctx.shadowBlur = back ? 6 : 16;
-          ctx.globalAlpha = back ? 0.22 : 0.65;
-          ctx.lineWidth = back ? 1 : 1.5;
-          ctx.stroke();
-          ctx.restore();
-        }
-      };
-      drawRingHalf(true);
 
       // sphere body + vivid lime Fresnel rim glow
       const g = ctx.createRadialGradient(cx - R * 0.25, cy - R * 0.25, R * 0.15, cx, cy, R);
@@ -169,7 +148,6 @@ export function Globe({ places, className = "" }: { places: GlobePlace[]; classN
         if (head >= 1 && tail < 0.5) ripple(a.to, (cyc - 0.9) / 0.35);
       }
       pv.forEach((v, i) => dot(v, ((t * 0.7 + i * 0.13) % 1)));
-      drawRingHalf(false);
 
       function dot(v: V3, pulse: number) {
         const p = tf(v);
