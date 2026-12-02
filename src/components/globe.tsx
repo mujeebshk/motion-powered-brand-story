@@ -27,18 +27,20 @@ export function Globe({ places, className = "" }: { places: GlobePlace[]; classN
     const ctx: CanvasRenderingContext2D = ctx0;
     let raf = 0;
     let alive = true;
-    let lime = "#C6FF00";
-    let fg = "#fff";
+    let lime = "";
+    let fg = "";
     let highlight = "";
     let body = "";
     let edge = "";
+    let halo = "";
     const readTheme = () => {
       const css = getComputedStyle(document.documentElement);
-      lime = css.getPropertyValue("--lime").trim() || "#C6FF00";
-      fg = css.getPropertyValue("--foreground").trim() || "#fff";
+      lime = css.getPropertyValue("--globe-connection").trim();
+      fg = css.getPropertyValue("--globe-dots").trim();
       highlight = css.getPropertyValue("--globe-highlight").trim();
       body = css.getPropertyValue("--globe-body").trim();
       edge = css.getPropertyValue("--globe-edge").trim();
+      halo = css.getPropertyValue("--globe-halo").trim();
     };
     readTheme();
     const obs = new MutationObserver(readTheme);
@@ -110,9 +112,12 @@ export function Globe({ places, className = "" }: { places: GlobePlace[]; classN
       const cr = Math.cos(rot), sr = Math.sin(rot), ct = Math.cos(tilt), st = Math.sin(tilt);
       const tf = (v: V3): V3 => { const x = v[0] * cr + v[2] * sr, z0 = -v[0] * sr + v[2] * cr; const y = v[1] * ct - z0 * st, z = v[1] * st + z0 * ct; return [x, y, z]; };
 
-      // Original dark sphere with a soft lime highlight and understated rim.
-      const g = ctx.createRadialGradient(cx - R * 0.3, cy - R * 0.4, R * 0.1, cx, cy, R);
-      g.addColorStop(0, highlight); g.addColorStop(0.7, body); g.addColorStop(1, edge);
+      // Reference palette: diffuse olive light inside a near-black sphere.
+      const ambient = ctx.createRadialGradient(cx - R * 0.2, cy - R * 0.15, R * 0.5, cx, cy, R * 1.3);
+      ambient.addColorStop(0, halo); ambient.addColorStop(1, "transparent");
+      ctx.fillStyle = ambient; ctx.fillRect(0, 0, w, h);
+      const g = ctx.createRadialGradient(cx - R * 0.22, cy - R * 0.2, R * 0.15, cx, cy, R);
+      g.addColorStop(0, highlight); g.addColorStop(0.42, highlight); g.addColorStop(0.72, body); g.addColorStop(1, edge);
       ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fillStyle = g; ctx.fill();
       ctx.save(); ctx.shadowColor = lime; ctx.shadowBlur = 40; ctx.strokeStyle = lime; ctx.globalAlpha = 0.35; ctx.lineWidth = 1.2; ctx.stroke(); ctx.restore();
 
