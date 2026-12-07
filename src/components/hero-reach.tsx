@@ -92,10 +92,10 @@ export function HeroStatPills() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.75 + i * 0.1, duration: 0.5 }}
           whileHover={{ y: -2 }}
-          className="flex min-w-0 flex-col items-start gap-2 lg:flex-row lg:items-center lg:gap-3"
+          className="flex min-w-0 flex-col items-center justify-center gap-2 lg:flex-row lg:gap-3"
         >
           <s.icon className="h-5 w-5 shrink-0 text-primary" />
-          <div className="text-left leading-tight">
+          <div className="text-center leading-tight lg:text-left">
             <p className="font-display text-xs font-bold text-foreground lg:text-sm">{s.title}</p>
             <p className="mt-1 text-[10px] text-muted-foreground lg:text-xs">{s.sub}</p>
           </div>

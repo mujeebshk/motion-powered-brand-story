@@ -27,52 +27,44 @@ export const Route = createFileRoute("/")({
 function Hero() {
   return (
     <section className="home-intro relative overflow-hidden px-6">
-      <div aria-hidden className="home-grid pointer-events-none absolute inset-0" />
-      <div className="relative mx-auto w-full max-w-6xl">
-        <div className="home-intro-layout grid items-center">
-          <div className="relative z-10 min-w-0 text-left">
+      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.2 }} className="home-globe absolute">
+        <Globe places={places} />
+      </motion.div>
+      <div className="relative mx-auto w-full max-w-6xl pointer-events-none">
+        <div className="home-intro-layout flex flex-col items-center text-center">
+          <div className="relative z-10 w-full min-w-0">
             <motion.p
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
-              className="mb-5 flex items-center gap-3 font-display text-lg font-semibold text-foreground"
+              className="mb-6 flex items-center justify-center gap-3 text-xs font-semibold uppercase text-muted-foreground"
             >
-              <span className="h-1.5 w-7 bg-primary" aria-hidden />Tech Marketics
+              <span className="h-px w-8 bg-primary" aria-hidden />Digital marketing & web development<span className="h-px w-8 bg-primary" aria-hidden />
             </motion.p>
             <motion.h1 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.15 }} className="home-headline font-bold">
-              Growing brands<br />all over<br /><span className="text-primary">the world.</span>
+              <span className="block sm:inline">Tech </span><span className="text-primary">Marketics</span><span className="home-title-period text-primary">.</span>
             </motion.h1>
-            <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.3 }} className="mt-5 max-w-md text-sm leading-relaxed text-muted-foreground lg:text-base">
-              Bold campaigns. Beautiful websites. Better rankings.<br className="hidden lg:block" /> Built for your next chapter, wherever you grow.
+            <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.3 }} className="home-subheadline mx-auto mt-5 font-display font-medium text-foreground">
+              Your next chapter.<br /><span className="text-muted-foreground">On a global scale.</span>
             </motion.p>
-            <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.45 }} className="mt-7 flex flex-wrap items-center gap-3">
+            <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4 }} className="mx-auto mt-5 max-w-md text-sm leading-relaxed text-muted-foreground">
+              Growing brands all over the world with bold campaigns, beautiful websites and better rankings.
+            </motion.p>
+            <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.45 }} className="pointer-events-auto mt-7 flex flex-wrap items-center justify-center gap-3">
               <Magnetic>
-                <Button asChild className="group h-12 rounded-full px-5 font-semibold hover:glow">
+                <Button asChild className="group h-12 rounded-md px-4 font-semibold hover:glow">
                   <Link to="/contact">Free Strategy Call <ArrowUpRight className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></Link>
                 </Button>
               </Magnetic>
               <Magnetic>
-                <Button asChild variant="ghost" className="group h-12 rounded-full px-3 text-foreground">
+                <Button asChild variant="outline" className="group h-12 rounded-md border-border bg-background/80 px-4 text-foreground">
                   <Link to="/work">See Our Work <ArrowRight className="transition-transform group-hover:translate-x-1" /></Link>
                 </Button>
               </Magnetic>
             </motion.div>
-            <HeroStatPills />
           </div>
-
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.85, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="home-globe relative mx-auto w-full"
-          >
-            <Globe places={places} className="relative" />
-            <div className="absolute bottom-3 right-3 flex items-center gap-2 font-display text-[10px] uppercase text-muted-foreground lg:bottom-8 lg:right-8">
-              <span className="home-signal h-1.5 w-1.5 rounded-full bg-primary" />Connected worldwide
-            </div>
-          </motion.div>
+          <div className="home-proof w-full max-w-xl"><HeroStatPills /></div>
         </div>
-
         <HeroCountryBar />
       </div>
     </section>

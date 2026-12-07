@@ -175,33 +175,31 @@
   background-size: 28px 28px;
 }
 
-/* Home opening: editorial typography and an unframed global canvas. */
-.home-intro { padding-top: 108px; }
-.home-intro-layout { grid-template-columns: minmax(0, 1fr); gap: 8px; }
-.home-headline { font-size: 40px; line-height: 1.06; letter-spacing: 0; }
-.home-globe { height: 220px; max-width: 400px; }
-.home-grid {
-  background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
-  background-size: 96px 96px;
-  opacity: 0.22;
-  mask-image: linear-gradient(90deg, transparent 30%, var(--foreground));
-}
-.home-signal { animation: home-signal 2s ease-in-out infinite; }
-@keyframes home-signal { 50% { opacity: 0.35; } }
+/* The globe is a full-bleed interactive scene, not a second-column panel. */
+.home-intro { padding-top: 122px; border-bottom: 1px solid var(--border); }
+.home-intro-layout { position: relative; }
+.home-headline { font-size: 52px; line-height: 1; letter-spacing: 0; }
+.home-subheadline { font-size: 28px; line-height: 1.2; letter-spacing: 0; }
+.home-globe { width: 480px; height: 480px; top: 110px; right: -200px; opacity: 0.42; mask-image: linear-gradient(90deg, transparent, var(--foreground) 60%); }
+.home-proof { margin-top: 22px; }
+.light .home-globe { opacity: 0.2; }
+.home-title-period { display: none; }
 @media (min-width: 768px) {
-  .home-intro { padding-top: 125px; }
-  .home-intro-layout { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 12px; }
-  .home-headline { font-size: 48px; }
-  .home-globe { height: 400px; max-width: none; }
+  .home-intro { padding-top: 114px; }
+  .home-headline { font-size: 80px; }
+  .home-subheadline { font-size: 32px; }
+  .home-globe { width: 660px; height: 660px; top: 25px; right: -245px; }
+  .home-title-period { display: inline; }
 }
 @media (min-width: 1024px) {
-  .home-intro { padding-top: 135px; }
-  .home-intro-layout { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 30px; }
-  .home-headline { font-size: 56px; }
-  .home-globe { height: 520px; }
+  .home-intro { padding-top: 132px; }
+  .home-headline { font-size: 108px; }
+  .home-subheadline { font-size: 44px; }
+  .home-globe { width: 800px; height: 800px; top: -30px; right: -200px; }
+  .home-proof { margin-top: 34px; }
 }
 @media (min-width: 1280px) {
-  .home-headline { font-size: 64px; }
+  .home-headline { font-size: 120px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .home-intro *, .home-intro *::before, .home-intro *::after { animation: none !important; transition: none !important; }
