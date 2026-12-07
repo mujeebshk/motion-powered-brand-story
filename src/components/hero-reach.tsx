@@ -84,7 +84,7 @@ function Flag({ code }: { code: (typeof countries)[number]["code"] }) {
 
 export function HeroStatPills() {
   return (
-    <div className="mt-10 flex flex-wrap items-center gap-3.5">
+    <div className="mt-7 grid grid-cols-3 gap-3 border-t border-border pt-5">
       {stats.map((s, i) => (
         <motion.div
           key={s.title}
@@ -92,12 +92,12 @@ export function HeroStatPills() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.75 + i * 0.1, duration: 0.5 }}
           whileHover={{ y: -2 }}
-          className="flex items-center gap-3 rounded-full glass px-5 py-3 transition-colors hover:border-primary/50"
+          className="flex min-w-0 flex-col items-start gap-2 lg:flex-row lg:items-center lg:gap-3"
         >
           <s.icon className="h-5 w-5 shrink-0 text-primary" />
           <div className="text-left leading-tight">
-            <p className="font-display text-sm font-bold text-foreground">{s.title}</p>
-            <p className="text-xs text-muted-foreground">{s.sub}</p>
+            <p className="font-display text-xs font-bold text-foreground lg:text-sm">{s.title}</p>
+            <p className="mt-1 text-[10px] text-muted-foreground lg:text-xs">{s.sub}</p>
           </div>
         </motion.div>
       ))}
@@ -111,10 +111,10 @@ export function HeroCountryBar() {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.95, duration: 0.6 }}
-      className="relative mt-12 flex flex-col gap-4 border-t border-border/60 pt-7 lg:mt-14 lg:flex-row lg:items-center lg:justify-between"
+      className="relative mt-6 flex flex-col gap-4 border-t border-border py-5 lg:mt-8 lg:flex-row lg:items-center lg:justify-between"
     >
-      <p className="shrink-0 font-display text-base font-bold tracking-tight text-foreground md:text-lg">Our Global Reach</p>
-      <div className="flex flex-wrap items-center gap-2.5 md:gap-3">
+      <p className="shrink-0 font-display text-xs font-medium uppercase text-muted-foreground">Our Global Reach</p>
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-3 md:gap-x-6">
         {countries.map((c, i) => (
           <motion.span
             key={c.code}
@@ -122,7 +122,7 @@ export function HeroCountryBar() {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 1.05 + i * 0.06, duration: 0.4 }}
             whileHover={{ y: -2 }}
-            className="inline-flex items-center gap-2.5 rounded-full glass px-4 py-2 text-xs font-medium text-foreground/90 transition-colors hover:border-primary/50 md:text-sm"
+            className="inline-flex items-center gap-2 text-xs font-medium text-foreground/90"
           >
             <Flag code={c.code} />
             {c.name}

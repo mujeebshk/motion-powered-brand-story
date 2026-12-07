@@ -48,7 +48,7 @@ export function Navbar() {
     <motion.header initial={{ y: -80, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.7, delay: 0.1 }} className="fixed inset-x-0 top-4 z-50 px-4">
       <div className="mx-auto flex max-w-6xl items-center justify-between rounded-full glass bg-background/70 px-5 py-2.5 transition-all">
         <Link to="/" className="shrink-0"><img src="/images/tech-marketics-logo.png" alt="Tech Marketics" className="h-10 w-auto scale-[1.6] origin-left [.light_&]:rounded-lg [.light_&]:bg-foreground [.light_&]:px-1" /></Link>
-        <nav className="hidden items-center gap-1 md:flex">
+        <nav className="hidden items-center gap-1 lg:flex">
           {nav.map((n) => (
             <Link
               key={n.to}
@@ -59,12 +59,12 @@ export function Navbar() {
             >{n.label}</Link>
           ))}
         </nav>
-        <div className="flex items-center gap-3"><ThemeToggle /><div className="hidden md:block"><CtaButton>Book a Call</CtaButton></div>
-        <button aria-label="Menu" className="md:hidden" onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button></div>
+        <div className="flex items-center gap-3"><ThemeToggle /><div className="hidden lg:block"><CtaButton>Book a Call</CtaButton></div>
+        <button aria-label="Menu" className="lg:hidden" onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button></div>
       </div>
       <AnimatePresence>
         {open && (
-          <motion.nav initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="mx-auto mt-2 flex max-w-6xl flex-col rounded-3xl glass bg-background/90 p-4 md:hidden">
+          <motion.nav initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="mx-auto mt-2 flex max-w-6xl flex-col rounded-3xl glass bg-background/90 p-4 lg:hidden">
             {nav.map((n) => <Link key={n.to} to={n.to} onClick={() => setOpen(false)} className="px-3 py-3 text-lg">{n.label}</Link>)}
           </motion.nav>
         )}

@@ -1,7 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
-import { TrendingUp, Star, ChevronRight } from "lucide-react";
-import { Reveal, WordReveal, Counter, Tilt, Magnetic } from "@/components/motion";
+import { TrendingUp, Star, ArrowUpRight, ArrowRight } from "lucide-react";
+import { Reveal, Counter, Tilt, Magnetic } from "@/components/motion";
+import { Button } from "@/components/ui/button";
 import { services, FinalCta } from "@/components/sections";
 import { Ecosystem } from "@/components/ecosystem";
 import { places } from "@/components/global-reach";
@@ -25,44 +26,37 @@ export const Route = createFileRoute("/")({
 
 function Hero() {
   return (
-    <section className="relative overflow-hidden px-6 pb-14 pt-28 md:pt-32 lg:min-h-[calc(100vh-1rem)] lg:flex lg:flex-col lg:justify-center">
-      <div aria-hidden className="pointer-events-none absolute -left-24 top-1/2 h-80 w-80 -translate-y-1/2 rounded-full bg-lime/20 blur-[120px]" />
-      <div aria-hidden className="pointer-events-none absolute -right-24 top-16 h-96 w-96 rounded-full bg-lime/15 blur-[130px]" />
-      <div aria-hidden className="pointer-events-none absolute bottom-0 right-1/4 h-72 w-72 rounded-full bg-lime/15 blur-[130px]" />
-
+    <section className="home-intro relative overflow-hidden px-6">
+      <div aria-hidden className="home-grid pointer-events-none absolute inset-0" />
       <div className="relative mx-auto w-full max-w-6xl">
-        <div className="grid items-center gap-10 lg:grid-cols-[1.12fr_0.88fr] lg:gap-6">
-          <div className="relative z-10 text-left">
+        <div className="home-intro-layout grid items-center">
+          <div className="relative z-10 min-w-0 text-left">
             <motion.p
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
-              className="text-xs font-semibold uppercase tracking-[0.26em] text-primary md:text-sm"
+              className="mb-5 flex items-center gap-3 font-display text-lg font-semibold text-foreground"
             >
-              Global Reach
+              <span className="h-1.5 w-7 bg-primary" aria-hidden />Tech Marketics
             </motion.p>
-            <h1 className="mt-4 text-5xl font-bold leading-[1.04] tracking-tight sm:text-6xl lg:text-[4.25rem]">
-              <WordReveal text="Growing brands" /><br />
-              <WordReveal text="all over" />
-              <WordReveal text="the world." className="text-primary" />
-            </h1>
-            <Reveal delay={0.45}>
-              <p className="mt-6 max-w-lg text-base text-muted-foreground md:text-lg">
-                Campaigns, websites and rankings that work across every continent and time zone – wherever your customers are.
-              </p>
-            </Reveal>
-            <Reveal delay={0.6} className="mt-8 flex flex-wrap items-center gap-4">
+            <motion.h1 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.15 }} className="home-headline font-bold">
+              Growing brands<br />all over<br /><span className="text-primary">the world.</span>
+            </motion.h1>
+            <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.3 }} className="mt-5 max-w-md text-sm leading-relaxed text-muted-foreground lg:text-base">
+              Bold campaigns. Beautiful websites. Better rankings.<br className="hidden lg:block" /> Built for your next chapter, wherever you grow.
+            </motion.p>
+            <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.45 }} className="mt-7 flex flex-wrap items-center gap-3">
               <Magnetic>
-                <Link to="/contact" className="group inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3.5 text-sm font-semibold text-primary-foreground transition-shadow hover:glow md:text-base">
-                  Book a Free Strategy Call <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </Link>
+                <Button asChild className="group h-12 rounded-full px-5 font-semibold hover:glow">
+                  <Link to="/contact">Free Strategy Call <ArrowUpRight className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></Link>
+                </Button>
               </Magnetic>
               <Magnetic>
-                <Link to="/work" className="group inline-flex items-center gap-2 rounded-full border border-foreground/40 bg-background/30 px-6 py-3.5 text-sm font-semibold text-foreground backdrop-blur-md transition-colors hover:border-primary hover:text-primary md:text-base">
-                  See Our Work <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </Link>
+                <Button asChild variant="ghost" className="group h-12 rounded-full px-3 text-foreground">
+                  <Link to="/work">See Our Work <ArrowRight className="transition-transform group-hover:translate-x-1" /></Link>
+                </Button>
               </Magnetic>
-            </Reveal>
+            </motion.div>
             <HeroStatPills />
           </div>
 
@@ -70,10 +64,12 @@ function Hero() {
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.85, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="relative mx-auto aspect-square w-full max-w-[460px] lg:max-w-[520px]"
+            className="home-globe relative mx-auto w-full"
           >
-            <div aria-hidden className="pointer-events-none absolute inset-[10%] rounded-full bg-lime/25 blur-[95px]" />
             <Globe places={places} className="relative" />
+            <div className="absolute bottom-3 right-3 flex items-center gap-2 font-display text-[10px] uppercase text-muted-foreground lg:bottom-8 lg:right-8">
+              <span className="home-signal h-1.5 w-1.5 rounded-full bg-primary" />Connected worldwide
+            </div>
           </motion.div>
         </div>
 
