@@ -5,3 +5,4 @@
 - [x] Download the Tech Marketics logo and 16 tool icons into public/images
 - [x] Download and convert all blog photography into public/images
 - [x] Point every image reference at local /images paths and verify the unchanged UI
+- [x] Redesign the Home opening with a clear digital-growth headline, direct calls to action, and a balanced globe composition
