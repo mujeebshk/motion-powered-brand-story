@@ -32,4 +32,4 @@ use the editor.
 - Tool/platform logos are listed once in src/components/tools.ts and reused by every section that shows them, so adding a logo updates the whole site.
 - The globe is a custom canvas renderer (src/components/globe.tsx) that loads d3-geo/topojson/world-atlas inside useEffect, keeping SSR free of browser-only work.
 - Blog articles live as data in src/components/blog-posts.ts and render through /blog and /blog/$slug, so a new article is one new entry, not a new page.
-- Keep the Home opening asymmetric: left-aligned brand copy beside an unframed, interactive globe; preserve globe drag access and avoid covering its scene with decorative panels.
+- The Home opening is a full-viewport cinematic scene in src/components/cinematic-hero.tsx: centered brand typography, local floating campaign imagery, pointer depth and scroll-driven exits; the draggable globe remains available in shared global-reach sections.

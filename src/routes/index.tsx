@@ -1,13 +1,10 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { motion } from "framer-motion";
-import { TrendingUp, Star, ArrowUpRight, ArrowRight } from "lucide-react";
-import { Reveal, Counter, Tilt, Magnetic } from "@/components/motion";
-import { Button } from "@/components/ui/button";
+import { TrendingUp, Star } from "lucide-react";
+import { Reveal, Counter, Tilt } from "@/components/motion";
 import { services, FinalCta } from "@/components/sections";
 import { Ecosystem } from "@/components/ecosystem";
-import { places } from "@/components/global-reach";
-import { Globe } from "@/components/globe";
-import { HeroStatPills, HeroCountryBar } from "@/components/hero-reach";
+import { CinematicHero } from "@/components/cinematic-hero";
 import { Industries } from "@/components/industries";
 
 export const Route = createFileRoute("/")({
@@ -23,52 +20,6 @@ export const Route = createFileRoute("/")({
   }),
   component: Home,
 });
-
-function Hero() {
-  return (
-    <section className="home-intro relative overflow-hidden px-6">
-      <div className="relative mx-auto w-full max-w-6xl">
-        <div className="home-intro-layout">
-          <div className="home-copy">
-            <motion.p
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              className="home-eyebrow mb-6 flex items-center gap-3 text-xs font-semibold uppercase text-muted-foreground"
-            >
-              Global digital growth
-            </motion.p>
-            <motion.h1 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.15 }} className="home-headline font-bold">
-              <span className="block">Digital growth</span>
-              <span className="block">that travels</span>
-              <span className="block text-primary">further.</span>
-            </motion.h1>
-            <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.35 }} className="mt-5 max-w-lg text-sm leading-relaxed text-muted-foreground sm:text-base">
-              Performance marketing and standout digital experiences for ambitious brands ready to reach more.
-            </motion.p>
-            <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.45 }} className="mt-7 flex flex-wrap items-center gap-3">
-              <Magnetic>
-                <Button asChild className="group h-12 rounded-full px-5 font-semibold hover:glow">
-                  <Link to="/contact">Book a free strategy call <ArrowUpRight className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></Link>
-                </Button>
-              </Magnetic>
-              <Magnetic>
-                <Button asChild variant="outline" className="group h-12 rounded-full border-border bg-background/70 px-5 text-foreground">
-                  <Link to="/work">Explore our work <ArrowRight className="transition-transform group-hover:translate-x-1" /></Link>
-                </Button>
-              </Magnetic>
-            </motion.div>
-            <div className="home-proof"><HeroStatPills /></div>
-          </div>
-          <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.1, delay: 0.2 }} className="home-visual">
-            <Globe places={places} className="home-globe" />
-          </motion.div>
-        </div>
-        <HeroCountryBar />
-      </div>
-    </section>
-  );
-}
 
 function Services() {
   return (
@@ -175,5 +126,5 @@ function Testimonials() {
 }
 
 function Home() {
-  return (<><Hero /><Industries /><Services /><Ecosystem /><Stats /><Feature /><Process /><Testimonials /><FinalCta /></>);
+  return (<><CinematicHero /><Industries /><Services /><Ecosystem /><Stats /><Feature /><Process /><Testimonials /><FinalCta /></>);
 }

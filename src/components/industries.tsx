@@ -61,7 +61,7 @@ export function Industries() {
   const loop = [...industries, ...industries];
 
   return (
-    <section className="relative overflow-hidden border-y border-border px-6 py-24">
+    <section id="industries" className="relative scroll-mt-24 overflow-hidden border-y border-border px-6 py-24">
       <div aria-hidden className="pointer-events-none absolute -bottom-32 -left-32 h-80 w-80 rounded-full bg-lime/10 blur-[110px]" />
       <div aria-hidden className="pointer-events-none absolute -right-32 -top-32 h-80 w-80 rounded-full bg-lime/5 blur-[110px]" />
 

@@ -6,3 +6,4 @@
 - [x] Download and convert all blog photography into public/images
 - [x] Point every image reference at local /images paths and verify the unchanged UI
 - [x] Redesign the Home opening with a clear digital-growth headline, direct calls to action, and a balanced globe composition
+- [ ] Recreate the reference video as a refined cinematic Tech Marketics hero and verify its entrance, pointer, scroll, and mobile behavior
